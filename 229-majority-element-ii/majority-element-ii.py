@@ -1,15 +1,30 @@
 class Solution(object):
     def majorityElement(self, nums):
-        map = {}
+       cand1 = cand2 = None
 
-        result = set()
+       count1 = count2 = 0
 
-        n = len(nums)
-        count = n//3
+       for num in nums:
+        if num == cand1:
+            count1+=1
+        elif num == cand2:
+            count2+=1
 
-        for i in nums:
-            map[i] = map.get(i,0)+1
-            if map[i]>count:
-                result.add(i)
+        elif count1 == 0:
+            cand1 = num
+            count1+=1
+        elif count2 == 0:
+            cand2 = num
+            count2+=1
+        else:
+            count1-=1
+            count2-=1
 
-        return list(result)        
+       count = len(nums)//3
+
+       result = []
+
+       for num in [cand1,cand2]:
+        if num is not None and nums.count(num) > count:
+            result.append(num)
+       return result                            
