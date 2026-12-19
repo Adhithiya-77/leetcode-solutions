@@ -14,7 +14,7 @@ class Solution(object):
                 continue
 
             if nums[mid] <= nums[right]:
-                if nums[mid] < target and nums[right] >= target:
+                if nums[mid] <= target and nums[right] >= target:
                     left = mid+1
 
                 else:
