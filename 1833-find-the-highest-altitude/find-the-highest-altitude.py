@@ -1,13 +1,9 @@
 class Solution(object):
     def largestAltitude(self, gain):
-       result = [0]
-
-       prefix = 0
-
-       for i in gain:
-        prefix+=i
-        result.append(prefix)
-
-        
-
-       return max(result) 
+        prefix = 0
+        max_alt = 0
+        for i in gain:
+            prefix += i
+            if prefix > max_alt:
+                max_alt = prefix
+        return max_alt
