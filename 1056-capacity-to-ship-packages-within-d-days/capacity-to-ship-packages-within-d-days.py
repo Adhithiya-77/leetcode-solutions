@@ -23,4 +23,4 @@ class Solution(object):
                 w = weight
             else:
                 w+=weight
-        return d<= days                        
+        return d <= days                        
