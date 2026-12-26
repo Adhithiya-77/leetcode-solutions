@@ -15,7 +15,7 @@ class Solution(object):
         return ans          
 
     def cancontain(self,weights,days,cap):
-        d = 1
+        d = 0
         w = 0
         for weight in weights:
             if w+weight > cap:
@@ -23,4 +23,7 @@ class Solution(object):
                 w = weight
             else:
                 w+=weight
+
+        if w !=0:
+            d+=1        
         return d <= days                        
